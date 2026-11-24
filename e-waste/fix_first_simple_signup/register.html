@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fix First | Create Account</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="signup-card">
+
+    <div class="logo">FIX</div>
+    <p class="tagline">REPAIR • REUSE • SWAP</p>
+
+    <h1>Create your account</h1>
+    <p class="subtitle">Join the Fix First community.</p>
+
+    <form id="signupForm">
+
+      <label for="name">Name</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        placeholder="Enter your name"
+        autocomplete="name"
+        required
+      >
+
+      <label for="email">Email address</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        placeholder="Enter your email"
+        autocomplete="email"
+        required
+      >
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        placeholder="Create a password"
+        autocomplete="new-password"
+        minlength="8"
+        required
+      >
+
+      <button type="submit">Create account</button>
+
+      <p id="message" role="status"></p>
+
+    </form>
+
+    <p class="login-link">
+      Already have an account?
+      <a href="index1.html">Log in</a>
+    </p>
+
+    <p class="note">
+      Create your account to join the Fix First community.
+    </p>
+
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

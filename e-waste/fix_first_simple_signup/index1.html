@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fix First | Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="signup-card">
+    <div class="logo">FF</div>
+    <p class="tagline">REPAIR • REUSE • SWAP</p>
+
+    <h1>Welcome Back!</h1>
+    <p class="subtitle">Log in to your Fix First account.</p>
+
+    <form id="loginForm">
+      <label for="email">Email address</label>
+      <input
+        id="email"
+        type="email"
+        placeholder="Enter your email"
+        required
+      >
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        placeholder="Enter your password"
+        required
+      >
+
+      <button type="submit">Log In</button>
+      <p id="message" role="status"></p>
+    </form>
+
+    <p class="login-link">
+      Don't have an account?
+      <a href="register.html">Create Account</a>
+    </p>
+  </main>
+
+  <script type="module" src="login.js"></script>
+
+</body>
+</html>

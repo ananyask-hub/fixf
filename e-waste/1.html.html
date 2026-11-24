@@ -1,0 +1,722 @@
+<title>Fix First</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=IBM+Plex+Mono:wght@500&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: sticky section nav; headline, then the advisor form beside a repair job-card ticket whose stamp gives the verdict;
+   below it a directory grid, a router for old devices, an impact dashboard and a filterable second-life gallery. */
+:root {
+  --bg: #EDF1EE;
+  --surface: #F9FBFA;
+  --surface-2: #E1E9E4;
+  --ink: #10231F;
+  --ink-2: #43554F;
+  --line: #C5D1CB;
+  --line-2: #7F928B;
+  --accent: #2447D6;
+  --accent-ink: #FFFFFF;
+  --good: #1B6F3E;
+  --good-bg: #DCEFE3;
+  --warn: #7A4C05;
+  --warn-bg: #F5E6C8;
+  --bad: #A22F39;
+  --bad-bg: #F4D9DB;
+  --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  --radius: 6px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1613; --surface: #14211D; --surface-2: #1B2C27; --ink: #E7F0EC; --ink-2: #9DB1AA;
+    --line: #2A3C36; --line-2: #5B7169; --accent: #8FA6FF; --accent-ink: #0D1613;
+    --good: #6FD39A; --good-bg: #153424; --warn: #E8B35A; --warn-bg: #3A2D12; --bad: #F08C93; --bad-bg: #3B1D21;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1613; --surface: #14211D; --surface-2: #1B2C27; --ink: #E7F0EC; --ink-2: #9DB1AA;
+  --line: #2A3C36; --line-2: #5B7169; --accent: #8FA6FF; --accent-ink: #0D1613;
+  --good: #6FD39A; --good-bg: #153424; --warn: #E8B35A; --warn-bg: #3A2D12; --bad: #F08C93; --bad-bg: #3B1D21;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1rem; line-height: 1.55; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Header */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; gap: 20px; padding-block: 10px; }
+.brand { font-family: var(--display); font-weight: 800; font-size: 1.3rem; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.brand::before { content: ""; width: 14px; height: 14px; background: var(--accent); border-radius: 3px 3px 3px 10px; }
+.top nav { display: flex; gap: 4px; overflow-x: auto; min-width: 0; }
+.top nav a { color: var(--ink-2); text-decoration: none; padding: 8px 12px; border-radius: var(--radius); white-space: nowrap; font-weight: 500; }
+.top nav a:hover { background: var(--surface-2); color: var(--ink); }
+
+/* Sections */
+section { padding-block: 48px; }
+.hero { padding-block: 44px 8px; }
+h1 { font-size: clamp(2.5rem, 6.4vw, 4.4rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.025em; max-width: 14ch; }
+.lead { color: var(--ink-2); max-width: 62ch; margin-top: 16px; font-size: 1.08rem; }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); font-weight: 700; line-height: 1.12; }
+.sec-head { display: grid; gap: 10px; margin-bottom: 24px; }
+.sec-head .lead { margin-top: 0; }
+.notice { background: var(--warn-bg); color: var(--warn); border-radius: var(--radius); padding: 10px 14px; font-size: .92rem; max-width: 70ch; }
+
+/* Panels and form controls */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; min-width: 0; }
+.panel h3 { font-size: 1.3rem; margin-bottom: 14px; }
+.fields { display: grid; gap: 14px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+label, .lbl { display: grid; gap: 6px; font-weight: 600; font-size: .92rem; }
+.hint { font-weight: 400; color: var(--ink-2); font-size: .85rem; }
+select, input[type="number"], textarea { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg); color: var(--ink); font: inherit; font-weight: 400; }
+textarea { min-height: 96px; resize: vertical; }
+.btn { min-height: 44px; padding: 10px 16px; border-radius: var(--radius); border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 600; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line-2); }
+.btn.ghost:hover { background: var(--surface-2); }
+.btn.sm { min-height: 38px; padding: 6px 12px; font-size: .92rem; }
+.btn[disabled] { opacity: .55; cursor: not-allowed; }
+.small { font-size: .85rem; color: var(--ink-2); }
+.advisor, .router { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .advisor, .router { grid-template-columns: minmax(0, 1fr); } }
+
+/* Job card */
+.ticket { background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--radius); overflow: hidden; }
+.ticket-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px; background: var(--surface-2); border-bottom: 2px dashed var(--line-2); font-weight: 600; }
+.ticket-id { font-family: var(--mono); }
+.ticket-body { padding: 20px; display: grid; gap: 20px; }
+.verdict-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.stamp { font-family: var(--display); font-weight: 800; font-size: 1.9rem; line-height: 1; padding: 8px 14px; border: 3px solid currentColor; border-radius: 6px; transform: rotate(-3deg); }
+.stamp.repair { color: var(--good); background: var(--good-bg); }
+.stamp.borderline { color: var(--warn); background: var(--warn-bg); }
+.stamp.replace { color: var(--bad); background: var(--bad-bg); }
+.vh { font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1.2; }
+.costs { display: grid; gap: 12px; }
+.cost-top { display: flex; justify-content: space-between; gap: 12px; font-size: .92rem; flex-wrap: wrap; }
+.track { height: 12px; background: var(--surface-2); border-radius: 3px; overflow: hidden; margin-top: 4px; }
+.fill { height: 100%; background: var(--ink-2); }
+.fill.repair { background: var(--good); } .fill.borderline { background: var(--warn); } .fill.replace { background: var(--bad); }
+.ticket ul, .routes ul, .checklist ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.ticket h4, .routes h4 { margin: 0 0 6px; font-family: var(--display); font-size: 1.02rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.logrow { border-top: 2px dashed var(--line-2); padding-top: 16px; display: grid; gap: 10px; }
+.status { color: var(--good); font-weight: 600; font-size: .92rem; }
+.empty { color: var(--ink-2); }
+
+/* Directory */
+.controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin-bottom: 18px; }
+.controls label { min-width: 180px; }
+.controls .check { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; }
+input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.shop { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.shop-head { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+.shop h3 { font-size: 1.12rem; line-height: 1.2; }
+.badge { font-size: .8rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+.badge.ok { background: var(--good-bg); color: var(--good); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: .82rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2); }
+ul.checks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; list-style: none; padding: 0; margin: 0; font-size: .88rem; }
+.checks li { display: flex; gap: 6px; align-items: baseline; }
+.checks .y { color: var(--good); font-weight: 700; }
+.checks .n { color: var(--ink-2); }
+.quote { display: grid; gap: 8px; border-top: 1px dashed var(--line-2); padding-top: 12px; }
+
+/* Router */
+.routes { display: grid; gap: 14px; }
+.route { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 8px; }
+.route.best { border: 2px solid var(--accent); }
+.rank { font-size: .82rem; font-weight: 600; color: var(--accent); }
+.alert { background: var(--bad-bg); color: var(--bad); border-radius: var(--radius); padding: 10px 14px; font-weight: 500; }
+.checklist { margin-top: 14px; }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; min-width: 0; }
+legend { font-weight: 600; font-size: .92rem; padding: 0; margin-bottom: 6px; }
+.opt { display: flex; align-items: center; gap: 10px; font-weight: 500; min-height: 36px; }
+
+/* Impact */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; margin-bottom: 16px; }
+.tile .num { font-family: var(--display); font-weight: 800; font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.tile p { color: var(--ink-2); margin-top: 8px; font-size: .92rem; }
+.bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.bar-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 2.5rem; gap: 10px; align-items: center; margin-bottom: 8px; font-size: .92rem; }
+.bar-row .track { margin: 0; height: 14px; }
+.bar-row .fill { background: var(--accent); }
+.bar-row b { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Second life */
+.filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 18px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--ink); font: inherit; font-weight: 500; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.idea { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.idea h3 { font-size: 1.12rem; line-height: 1.2; }
+.idea details summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+.idea ol { margin: 8px 0 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.safety { background: var(--warn-bg); color: var(--warn); border-radius: var(--radius); padding: 8px 12px; font-size: .88rem; }
+.safe-first { margin-bottom: 20px; }
+.safe-first ul { margin: 8px 0 0; padding-left: 1.2em; display: grid; gap: 4px; }
+footer { border-top: 1px solid var(--line); padding-block: 28px 48px; color: var(--ink-2); font-size: .92rem; }
+footer .wrap { display: grid; gap: 6px; }
+</style>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#advisor">Fix First</a>
+    <nav aria-label="Sections">
+      <a href="#advisor">Advisor</a>
+      <a href="#repairers">Repairers</a>
+      <a href="#old-devices">Old devices</a>
+      <a href="#impact">Impact</a>
+      <a href="fix_first_simple_signup/register.html">Register</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Fix it before you bin it.</h1>
+    </div>
+  </section>
+
+  <section id="advisor" style="padding-top:28px">
+    <div class="wrap advisor">
+      <form class="panel" id="adv-form" onsubmit="return false">
+        <h3>What is wrong with it?</h3>
+        <div class="fields">
+          <label for="adv-device">Device
+            <select id="adv-device"></select>
+          </label>
+          <label for="adv-fault">Fault
+            <select id="adv-fault"></select>
+          </label>
+          <div class="row2">
+            <label for="adv-age">Age in years
+              <input id="adv-age" type="number" min="0" max="30" step="0.5" value="3" inputmode="decimal">
+            </label>
+            <label for="adv-price">New price (₹)
+              <input id="adv-price" type="number" min="100" step="100" value="15000" inputmode="numeric">
+            </label>
+          </div>
+          <p class="hint">Use the price of a similar new device. We fill in a typical figure.</p>
+         
+        </div>
+      </form>
+      <div id="ticket" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="repairers">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Repairers near you</h2>
+        <p class="lead">A shop is marked Verified only when all four checks pass.</p>
+      </div>
+      <div class="controls">
+        <label for="dir-device">Device
+          <select id="dir-device"></select>
+        </label>
+        <label for="dir-sort">Sort by
+          <select id="dir-sort">
+            <option value="near">Nearest first</option>
+            <option value="checks">Most checks passed</option>
+          </select>
+        </label>
+        <label class="check" for="dir-verified"><input id="dir-verified" type="checkbox"> Verified only</label>
+      </div>
+      <p class="small" id="shop-count" role="status" style="margin-bottom:12px"></p>
+      <div class="grid" id="shops"></div>
+    </div>
+  </section>
+
+  <section id="old-devices">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Where should the old device go?</h2>
+      </div>
+      <div class="router">
+        <form class="panel" id="rt-form" onsubmit="return false">
+          <h3>About the old device</h3>
+          <div class="fields">
+            <label for="rt-device">Device
+              <select id="rt-device"></select>
+            </label>
+            <fieldset>
+              <legend>Does it still work?</legend>
+              <label class="opt"><input type="radio" name="rt-cond" value="works"> Works fine</label>
+              <label class="opt"><input type="radio" name="rt-cond" value="partly" checked> Works partly</label>
+              <label class="opt"><input type="radio" name="rt-cond" value="dead"> Dead</label>
+            </fieldset>
+            <label for="rt-age">Age in years
+              <input id="rt-age" type="number" min="0" max="30" step="0.5" value="3" inputmode="decimal">
+            </label>
+            <label class="opt" for="rt-data"><input id="rt-data" type="checkbox" checked> Holds personal data or accounts</label>
+            <label class="opt" id="rt-swollen-wrap" for="rt-swollen"><input id="rt-swollen" type="checkbox"> Battery is swollen or damaged</label>
+          </div>
+        </form>
+        <div>
+          <div class="routes" id="routes" aria-live="polite"></div>
+          <div class="panel checklist" id="checklist"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="impact">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Impact so far</h2>
+    
+      </div>
+      <div class="tiles" id="tiles"></div>
+      <div class="bars">
+        <div class="panel"><h3>Devices by type</h3><div id="bars-device"></div></div>
+        <div class="panel"><h3>What happened to them</h3><div id="bars-outcome"></div></div>
+      </div>
+      <p class="small" id="session-line" style="margin-top:12px"></p>
+    </div>
+  </section>
+
+  <section id="second-life">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Give it a second life</h2>
+      </div>
+
+      <div class="filters">
+        <div class="lbl">Type
+          <div class="seg" id="sl-cats" role="group" aria-label="Type of idea"></div>
+        </div>
+        <label for="sl-device">Device
+          <select id="sl-device"></select>
+        </label>
+      </div>
+      <p class="small" id="idea-count" role="status" style="margin-bottom:12px"></p>
+      <div class="grid" id="ideas"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  
+</footer>
+
+<script type="module" src="./firebase.js"></script>
+
+<script type="module">
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var fmtINR = function (n) { return '₹' + Math.round(n).toLocaleString('en-IN'); };
+  var num = function (n) { return Math.round(n).toLocaleString('en-IN'); };
+
+  /* ---------- Data (sample figures; replace with pilot data) ---------- */
+  var DEVICES = {
+    phone: { name: 'Smartphone', price: 15000, life: 5, kg: 0.2, battery: true, data: true, faults: [
+      { id: 'screen', label: 'Cracked screen', lo: 2000, hi: 6000, conf: 'High' },
+      { id: 'battery', label: 'Battery drains fast', lo: 800, hi: 2000, conf: 'High' },
+      { id: 'port', label: 'Not charging (port or cable)', lo: 300, hi: 900, conf: 'Medium' },
+      { id: 'water', label: 'Water damage', lo: 1500, hi: 6000, conf: 'Low' },
+      { id: 'dead', label: 'Will not switch on', lo: 3000, hi: 9000, conf: 'Low' } ] },
+    laptop: { name: 'Laptop', price: 45000, life: 6, kg: 2.2, battery: true, data: true, faults: [
+      { id: 'battery', label: 'Battery will not hold charge', lo: 2500, hi: 6000, conf: 'High' },
+      { id: 'screen', label: 'Cracked or dead screen', lo: 4000, hi: 12000, conf: 'Medium' },
+      { id: 'keyboard', label: 'Keyboard keys not working', lo: 1500, hi: 4000, conf: 'High' },
+      { id: 'slow', label: 'Very slow (storage or memory upgrade)', lo: 2000, hi: 5000, conf: 'Medium' },
+      { id: 'dead', label: 'Will not power on', lo: 2000, hi: 10000, conf: 'Low' } ] },
+    tv: { name: 'Television', price: 30000, life: 8, kg: 9, battery: false, data: true, faults: [
+      { id: 'backlight', label: 'Sound but no picture (backlight)', lo: 3000, hi: 8000, conf: 'Medium' },
+      { id: 'panel', label: 'Cracked panel', lo: 12000, hi: 25000, conf: 'High' },
+      { id: 'port', label: 'HDMI or port not working', lo: 800, hi: 2500, conf: 'Medium' },
+      { id: 'power', label: 'Will not turn on (power board)', lo: 1500, hi: 4000, conf: 'Medium' } ] },
+    mixer: { name: 'Mixer grinder', price: 3000, life: 6, kg: 2.5, battery: false, data: false, faults: [
+      { id: 'blade', label: 'Jar blade or coupler worn', lo: 150, hi: 500, conf: 'High' },
+      { id: 'motor', label: 'Motor burnt or humming', lo: 800, hi: 1500, conf: 'Medium' },
+      { id: 'switch', label: 'Switch not working', lo: 150, hi: 400, conf: 'High' },
+      { id: 'leak', label: 'Jar leaks', lo: 200, hi: 500, conf: 'High' } ] },
+    fan: { name: 'Ceiling fan', price: 2500, life: 10, kg: 3.5, battery: false, data: false, faults: [
+      { id: 'cap', label: 'Runs slow (capacitor)', lo: 100, hi: 300, conf: 'High' },
+      { id: 'winding', label: 'Motor winding burnt', lo: 600, hi: 1200, conf: 'Medium' },
+      { id: 'bearing', label: 'Noisy or wobbling', lo: 200, hi: 500, conf: 'High' },
+      { id: 'reg', label: 'Regulator not working', lo: 150, hi: 400, conf: 'High' } ] },
+    wm: { name: 'Washing machine', price: 25000, life: 8, kg: 35, battery: false, data: false, faults: [
+      { id: 'pump', label: 'Not draining (pump)', lo: 1000, hi: 2500, conf: 'Medium' },
+      { id: 'belt', label: 'Drum not spinning (belt)', lo: 500, hi: 1500, conf: 'High' },
+      { id: 'bearing', label: 'Loud drum noise (bearing)', lo: 4000, hi: 8000, conf: 'Medium' },
+      { id: 'pcb', label: 'Control board fault', lo: 3000, hi: 7000, conf: 'Low' },
+      { id: 'motor', label: 'Motor failure', lo: 3000, hi: 6000, conf: 'Medium' } ] }
+  };
+  var DKEYS = Object.keys(DEVICES);
+
+  var SHOPS = [
+    { id: 's1', name: 'Market Road Mobile Clinic', area: 'Market Road', km: 0.8, hours: '10 am to 8 pm', devices: ['phone', 'laptop'], checks: [1, 1, 1, 1], warranty: '30 days on repairs' },
+    { id: 's2', name: 'College Road Laptop Works', area: 'College Road', km: 1.4, hours: '10 am to 7 pm', devices: ['laptop'], checks: [1, 1, 1, 1], warranty: '60 days on repairs' },
+    { id: 's3', name: 'Bus Stand Appliance Care', area: 'Bus Stand Lane', km: 2.1, hours: '9 am to 6 pm', devices: ['mixer', 'fan', 'wm'], checks: [1, 1, 1, 0], warranty: 'No warranty offered' },
+    { id: 's4', name: 'Station Lane TV and Electronics', area: 'Station Lane', km: 3.0, hours: '10 am to 7 pm', devices: ['tv', 'fan'], checks: [1, 1, 0, 0], warranty: 'No warranty offered' },
+    { id: 's5', name: 'Old Town Home Appliance Service', area: 'Old Town', km: 4.2, hours: '9 am to 7 pm', devices: ['wm', 'mixer', 'fan', 'tv'], checks: [1, 1, 1, 1], warranty: '90 days on repairs' },
+    { id: 's6', name: 'Lane 5 Phone Repair Kiosk', area: 'Lane 5', km: 1.1, hours: '11 am to 9 pm', devices: ['phone'], checks: [1, 0, 0, 0], warranty: 'Not checked yet' },
+    { id: 's7', name: 'Community Repair Cafe (volunteers)', area: 'Community Hall', km: 5.0, hours: 'First Saturday, 10 am to 2 pm', devices: ['phone', 'laptop', 'tv', 'mixer', 'fan', 'wm'], checks: [1, 1, 1, 0], warranty: 'Volunteer work, no warranty' },
+    { id: 's8', name: 'Campus Electronics Club (students)', area: 'Campus', km: 0.4, hours: 'Weekdays, 4 pm to 6 pm', devices: ['phone', 'laptop', 'fan', 'mixer'], checks: [1, 0, 0, 0], warranty: 'Not checked yet' }
+  ];
+  var CHECK_LABELS = ['Visited by team', 'Price list shown', 'Written estimate', 'Repair warranty'];
+
+  var IDEAS = [
+    { t: 'Spare-phone security camera', d: 'phone', c: 'Daily use', lvl: 'Easy', time: '20 min', tools: 'Charger, phone stand', steps: ['Back up what you need, then factory reset the phone.', 'Install a free IP-camera app and sign in on your main phone.', 'Place it on a shelf facing the door and power it from the mains.'], s: 'Skip this if the battery is swollen. Keep the phone ventilated while it charges all day.' },
+    { t: 'Bedside clock and music player', d: 'phone', c: 'Daily use', lvl: 'Easy', time: '15 min', tools: 'Charger', steps: ['Reset the phone and remove accounts you do not need.', 'Keep only a clock app, an alarm and your music.', 'Set it on a stand with a cable that reaches the bed.'], s: 'Do not charge under a pillow or blanket.' },
+    { t: 'Home file server or study laptop', d: 'laptop', c: 'Daily use', lvl: 'Medium', time: '1 to 2 hours', tools: 'USB drive, internet', steps: ['Back up anything you need and note the model.', 'Make a bootable USB with a lightweight Linux distribution.', 'Install it, then share a folder over home Wi-Fi for family files or schoolwork.'], s: 'Wipe the old drive fully before you pass the laptop on.' },
+    { t: 'Keycap coasters and fridge magnets', d: 'laptop', c: 'Craft', lvl: 'Easy', time: '30 min', tools: 'Flat tool, glue, cork or felt', steps: ['Pop the keys off with a flat tool, one at a time.', 'Glue a cork or felt disc to the back for coasters.', 'Add a small magnet to the back for fridge magnets.'], s: 'Keys and small magnets are choking hazards for young children.' },
+    { t: 'Television as a second screen', d: 'tv', c: 'Daily use', lvl: 'Easy', time: '10 min', tools: 'HDMI cable', steps: ['Check the panel is intact and an HDMI input works.', 'Connect it to a laptop and choose Extend these displays.', 'Use it for a timetable, a recipe or a shared notes screen.'], s: 'Never open a TV yourself. If the picture fails, send it to a repairer or recycler.' },
+    { t: 'Mixer-jar planter', d: 'mixer', c: 'Daily use', lvl: 'Easy', time: '20 min', tools: 'Pebbles, soil', steps: ['Unscrew and remove the blade assembly completely.', 'Add a layer of pebbles for drainage.', 'Fill with soil and plant herbs or a succulent.'], s: 'Remove the blade assembly first. It is sharp.' },
+    { t: 'Fan-blade wall clock', d: 'fan', c: 'Art', lvl: 'Medium', time: '1 hour', tools: 'Clock movement kit, paint', steps: ['Take the fan down with the power off at the switch and the breaker.', 'Unscrew one blade, sand it and paint it.', 'Drill or use the centre hole to fit a clock movement kit and hands.'], s: 'Cut the power at the breaker before touching a ceiling fan.' },
+    { t: 'Washing-machine drum planter', d: 'wm', c: 'Daily use', lvl: 'Medium', time: 'Half a day', tools: 'Screwdrivers, gloves, a helper', steps: ['Unplug, shut off the water and drain the machine.', 'With a helper, remove the drum from the casing.', 'Clean it, set it on a stand and fill it with soil and plants.'], s: 'The drum is heavy and edges are sharp. Wear gloves and lift with two people.' },
+    { t: 'Circuit-board coasters and pendants', d: 'parts', c: 'Art', lvl: 'Medium', time: '1 hour', tools: 'Gloves, sandpaper, clear resin, felt', steps: ['Pick bare boards with no battery or large capacitors.', 'Sand the edges and sharp pins, wearing gloves.', 'Seal both sides with clear resin and add felt to the base.'], s: 'Boards can contain lead. Seal them fully. Do not use them with food or for small children.' },
+    { t: 'CD mosaic mirror frame', d: 'parts', c: 'Art', lvl: 'Easy', time: '1 hour', tools: 'Old discs, scissors, glue, a frame', steps: ['Cut old discs into small tiles with strong scissors.', 'Glue the tiles onto a plain frame, leaving small gaps.', 'Fill the gaps with grout or paint and let it dry.'], s: 'Wear safety glasses. Disc edges are sharp.' },
+    { t: 'Cable organisers and plant ties', d: 'parts', c: 'Craft', lvl: 'Easy', time: '15 min', tools: 'Scissors', steps: ['Unplug the dead cable and cut the plug end off.', 'Cut lengths and wrap them around bundles of cables or plant stems.', 'Tie off with a simple knot.'], s: 'Only cut cables that are unplugged and no longer needed.' },
+    { t: 'Hard-drive clock', d: 'parts', c: 'Art', lvl: 'Medium', time: '1 hour', tools: 'Torx screwdriver, gloves, clock kit', steps: ['Remove the screws and lift the cover off the drive.', 'Fit a clock movement kit through the spindle hole.', 'Mark the hours on the platter and hang it.'], s: 'Platters can shatter and the magnets inside are strong. Wear gloves and keep magnets away from children.' }
+  ];
+
+  /* ---------- Advisor ---------- */
+  var ticketNo = 1042;
+  var last = null;
+
+  function fillSelect(sel, items, selected) {
+    sel.innerHTML = items.map(function (i) {
+      return '<option value="' + i[0] + '"' + (i[0] === selected ? ' selected' : '') + '>' + i[1] + '</option>';
+    }).join('');
+  }
+  fillSelect($('adv-device'), DKEYS.map(function (k) { return [k, DEVICES[k].name]; }), 'phone');
+  fillSelect($('rt-device'), DKEYS.map(function (k) { return [k, DEVICES[k].name]; }), 'phone');
+  fillSelect($('dir-device'), [['all', 'All devices']].concat(DKEYS.map(function (k) { return [k, DEVICES[k].name]; })), 'all');
+  fillSelect($('sl-device'), [['all', 'All devices']].concat(DKEYS.map(function (k) { return [k, DEVICES[k].name]; })).concat([['parts', 'Boards, discs, cables and drives']]), 'all');
+
+  function loadFaults() {
+    var dev = DEVICES[$('adv-device').value];
+    fillSelect($('adv-fault'), dev.faults.map(function (f) { return [f.id, f.label]; }), dev.faults[1] ? dev.faults[1].id : dev.faults[0].id);
+    $('adv-price').value = dev.price;
+  }
+
+  function assess(dev, fault, age, price) {
+    var mid = (fault.lo + fault.hi) / 2;
+    var ratio = mid / price;
+    var ageFrac = age / dev.life;
+    var score = 100 - ratio * 120 - Math.max(0, ageFrac - 0.5) * 40;
+    var v = score >= 55 ? 'repair' : (score >= 30 ? 'borderline' : 'replace');
+    return { mid: mid, ratio: ratio, ageFrac: ageFrac, score: score, v: v };
+  }
+
+  var VERDICT = {
+    repair: { stamp: 'Repair', head: 'Repairing is the better deal.' },
+    borderline: { stamp: 'Get quotes', head: 'It could go either way. Compare quotes first.' },
+    replace: { stamp: 'Replace', head: 'Repair costs too much for what you would get.' }
+  };
+
+  function runAdvisor() {
+    var key = $('adv-device').value, dev = DEVICES[key];
+    var fault = dev.faults.filter(function (f) { return f.id === $('adv-fault').value; })[0] || dev.faults[0];
+    var age = parseFloat($('adv-age').value), price = parseFloat($('adv-price').value);
+    if (!(age >= 0) || !(price > 0)) {
+      $('ticket').innerHTML = '<div class="panel empty">Enter the age of the device and the price of a new one to see a verdict.</div>';
+      last = null;
+      return;
+    }
+    var a = assess(dev, fault, age, price);
+    last = { id: 'FX-' + ticketNo, key: key, dev: dev, fault: fault, age: age, price: price, a: a, loggedAs: null };
+    renderTicket();
+  }
+
+  function ageText(f) {
+    if (f < 0.5) return 'still early in its life';
+    if (f < 1) return 'in the later part of its life';
+    return 'past its typical life';
+  }
+
+  function renderTicket() {
+    if (!last) return;
+    var L = last, a = L.a, dev = L.dev, f = L.fault, v = a.v;
+    var pct = Math.min(100, Math.round(a.mid / L.price * 100));
+    var reasons = [
+      'Repair would cost about ' + fmtINR(f.lo) + ' to ' + fmtINR(f.hi) + ', roughly ' + Math.round(a.ratio * 100) + '% of the price of a new one (' + fmtINR(L.price) + ').',
+      'At ' + L.age + (L.age === 1 ? ' year' : ' years') + ' old, the ' + dev.name.toLowerCase() + ' is ' + ageText(a.ageFrac) + ' (typical life is about ' + dev.life + ' years).',
+      f.conf === 'High' ? 'This fault is usually straightforward to diagnose.' :
+        f.conf === 'Medium' ? 'This fault can hide a second problem, so ask for a written estimate before any work starts.' :
+        'This fault is hard to judge without opening the device, so treat the estimate as rough.'
+    ];
+    var steps;
+    if (v === 'repair') steps = ['Ask two shops for a written estimate and the warranty on the repair.', 'Back up data first if it is a phone, laptop or TV with accounts.', 'Keep the old part if the shop replaces one, so you can see it was changed.'];
+    else if (v === 'borderline') steps = ['Get two quotes. If the higher one goes above ' + fmtINR(L.price * 0.5) + ', replacing is likely better.', 'Compare with a refurbished unit that comes with a warranty.', 'If you replace it, send the old one on through the old-device router.'];
+    else steps = ['Look at refurbished units with a warranty before buying new.', 'Remove accounts and personal data from the old device.', 'Send the old device on through the router below so it does not end up in a bin.'];
+    var logHtml;
+    if (L.loggedAs) {
+      logHtml = '<p class="status">Logged as ' + L.loggedAs + '. The impact numbers below are updated.</p>';
+    } else {
+      logHtml = '<div class="actions"><button class="btn ghost sm" type="button" data-out="repaired">Repaired</button><button class="btn ghost sm" type="button" data-out="reused">Reused or resold</button><button class="btn ghost sm" type="button" data-out="recycled">Recycled</button></div>';
+    }
+    $('ticket').innerHTML =
+      '<article class="ticket" aria-label="Repair job card">' +
+        '<div class="ticket-top"><span>Job card</span><span class="ticket-id">' + L.id + '</span></div>' +
+        '<div class="ticket-body">' +
+          '<div class="verdict-row"><div class="stamp ' + v + '">' + VERDICT[v].stamp + '</div>' +
+            '<div><p class="vh">' + VERDICT[v].head + '</p><p class="small">' + dev.name + ': ' + f.label.toLowerCase() + '</p></div></div>' +
+          '<div class="costs">' +
+            '<div><div class="cost-top"><span>Repair, middle estimate</span><b>' + fmtINR(a.mid) + '</b></div><div class="track"><div class="fill ' + v + '" style="width:' + pct + '%"></div></div></div>' +
+            '<div><div class="cost-top"><span>New, similar model</span><b>' + fmtINR(L.price) + '</b></div><div class="track"><div class="fill" style="width:100%"></div></div></div>' +
+          '</div>' +
+          '<div><h4>Why</h4><ul>' + reasons.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul></div>' +
+          '<div><h4>What to do next</h4><ul>' + steps.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul></div>' +
+          '<div class="actions"><button class="btn" type="button" data-act="find">Find repairers for this device</button>' +
+            '<button class="btn ghost" type="button" data-act="route">Where should the old one go</button></div>' +
+          '<div class="logrow"><b>Log what you did</b>' + logHtml + '</div>' +
+        '</div>' +
+      '</article>';
+  }
+
+  $('adv-device').addEventListener('change', function () { loadFaults(); runAdvisor(); });
+  ['adv-fault', 'adv-age', 'adv-price'].forEach(function (id) {
+    $(id).addEventListener('input', runAdvisor);
+    $(id).addEventListener('change', runAdvisor);
+  });
+
+  $('ticket').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b || !last) return;
+    if (b.dataset.act === 'find') {
+      $('dir-device').value = last.key;
+      renderShops();
+      $('repairers').scrollIntoView();
+    } else if (b.dataset.act === 'route') {
+      $('rt-device').value = last.key;
+      onRouterDevice();
+      $('rt-age').value = last.age;
+      renderRoutes();
+      $('old-devices').scrollIntoView();
+    } else if (b.dataset.out) {
+      logOutcome(b.dataset.out);
+    }
+  });
+
+  /* ---------- Directory ---------- */
+  function renderShops() {
+    var dev = $('dir-device').value, sort = $('dir-sort').value, vonly = $('dir-verified').checked;
+    var list = SHOPS.filter(function (s) {
+      var n = s.checks.reduce(function (x, y) { return x + y; }, 0);
+      return (dev === 'all' || s.devices.indexOf(dev) > -1) && (!vonly || n === 4);
+    });
+    list.sort(function (a, b) {
+      var na = a.checks.reduce(function (x, y) { return x + y; }, 0), nb = b.checks.reduce(function (x, y) { return x + y; }, 0);
+      if (sort === 'checks' && nb !== na) return nb - na;
+      return a.km - b.km;
+    });
+    $('shop-count').textContent = list.length + (list.length === 1 ? ' shop' : ' shops') + ' shown';
+    if (!list.length) {
+      $('shops').innerHTML = '<div class="panel empty">No shop matches these filters. Choose All devices or turn off Verified only.</div>';
+      return;
+    }
+    $('shops').innerHTML = list.map(function (s) {
+      var n = s.checks.reduce(function (x, y) { return x + y; }, 0);
+      var badge = n === 4 ? '<span class="badge ok">Verified</span>' : '<span class="badge">' + n + ' of 4 checks</span>';
+      var checks = s.checks.map(function (c, i) {
+        return '<li><span class="' + (c ? 'y' : 'n') + '" aria-hidden="true">' + (c ? '✓' : '–') + '</span><span>' + CHECK_LABELS[i] + (c ? '' : ' (not yet)') + '</span></li>';
+      }).join('');
+      var chips = s.devices.map(function (k) { return '<span class="chip">' + DEVICES[k].name + '</span>'; }).join('');
+      return '<article class="shop" data-id="' + s.id + '">' +
+        '<div class="shop-head"><h3>' + s.name + '</h3>' + badge + '</div>' +
+        '<p class="small">' + s.km.toFixed(1) + ' km away, ' + s.area + '. ' + s.hours + '.</p>' +
+        '<div class="chips">' + chips + '</div>' +
+        '<ul class="checks">' + checks + '</ul>' +
+        '<p class="small">' + s.warranty + '</p>' +
+        '<button class="btn ghost sm" type="button" data-quote="' + s.id + '" aria-expanded="false">Request a quote</button>' +
+        '<div class="quote" id="q-' + s.id + '" hidden>' +
+          '<label for="qt-' + s.id + '">Message to the shop<textarea id="qt-' + s.id + '"></textarea></label>' +
+          '<div class="actions"><button class="btn sm" type="button" data-copy="' + s.id + '">Copy request</button></div>' +
+          '<p class="small" id="qs-' + s.id + '" role="status">This is a prototype, so nothing is sent. Copy the request and message the shop yourself.</p>' +
+        '</div></article>';
+    }).join('');
+  }
+  ['dir-device', 'dir-sort', 'dir-verified'].forEach(function (id) { $(id).addEventListener('change', renderShops); });
+
+  function quoteText(shop) {
+    if (!last) return 'Hello, I would like a written estimate and the warranty terms for a repair.';
+    return 'Hello ' + shop.name + '. Job card ' + last.id + ': ' + last.dev.name + ', ' + last.fault.label.toLowerCase() +
+      '. The device is about ' + last.age + ' years old. Please send a written estimate, how long it will take and the warranty on the repair.';
+  }
+
+  $('shops').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    var id = b.dataset.quote || b.dataset.copy;
+    if (!id) return;
+    var shop = SHOPS.filter(function (s) { return s.id === id; })[0];
+    if (b.dataset.quote) {
+      var panel = $('q-' + id), open = panel.hidden;
+      panel.hidden = !open;
+      b.setAttribute('aria-expanded', String(open));
+      if (open) $('qt-' + id).value = quoteText(shop);
+    } else {
+      var ta = $('qt-' + id), st = $('qs-' + id);
+      var fallback = function () { ta.focus(); ta.select(); st.textContent = 'Copy blocked here. The text is selected, so press Ctrl+C or long-press to copy.'; };
+      try {
+        navigator.clipboard.writeText(ta.value).then(function () { st.textContent = 'Copied. Paste it into a message to the shop. Nothing was sent from this page.'; }, fallback);
+      } catch (err) { fallback(); }
+    }
+  });
+
+  /* ---------- Old-device router ---------- */
+  function onRouterDevice() {
+    var dev = DEVICES[$('rt-device').value];
+    $('rt-data').checked = dev.data;
+    $('rt-swollen-wrap').hidden = !dev.battery;
+    if (!dev.battery) $('rt-swollen').checked = false;
+  }
+
+  var ROUTES = {
+    resell: { t: 'Sell or trade in', why: 'It works and still has resale value.', steps: ['Wipe your data and sign out of accounts.', 'Photograph it as it is, including any marks.', 'Compare a trade-in offer with selling it directly to a person nearby.'] },
+    donate: { t: 'Donate for reuse', why: 'Someone else can get years of use from it.', steps: ['Wipe your data and sign out of accounts.', 'Ask a school, library or NGO whether they accept this type of device.', 'Give it with its charger and cables.'] },
+    cafe: { t: 'Hand it to a repair cafe or student club', why: 'A partly working device is good for parts, practice and a possible second repair.', steps: ['Ask a repair cafe or electronics club whether they take donations.', 'Say clearly what works and what does not.', 'Keep the charger with it if it is still good.'] },
+    recycle: { t: 'Authorised recycler or manufacturer take-back', why: 'This is the safe end of the line for a dead device, and the only safe route for a damaged battery.', steps: ['Check whether the brand runs a take-back for this product.', 'Otherwise choose a recycler authorised by the pollution control board and ask for a receipt.', 'Avoid anyone who burns cables or washes boards in acid.'] },
+    upcycle: { t: 'Upcycle the shell, boards or parts', why: 'A dead device that is safe to handle can become something useful or beautiful.', steps: ['Remove the battery first and recycle it separately.', 'Open the Second life section for ideas that fit this device.', 'Recycle whatever is left over.'] }
+  };
+
+  function scoreRoutes(cond, age, swollen) {
+    var s = {
+      resell: { works: 92, partly: 35, dead: 0 }[cond],
+      donate: { works: 78, partly: 30, dead: 0 }[cond],
+      cafe: { works: 25, partly: 80, dead: 45 }[cond],
+      recycle: { works: 15, partly: 40, dead: 92 }[cond],
+      upcycle: { works: 5, partly: 25, dead: 50 }[cond]
+    };
+    if (age > 7) { s.resell -= 35; s.donate -= 15; }
+    if (age > 10) { s.resell = 0; s.donate -= 15; }
+    if (swollen) { s.resell -= 60; s.donate -= 60; s.cafe -= 40; s.upcycle -= 40; s.recycle = 100; }
+    return s;
+  }
+
+  function renderRoutes() {
+    var key = $('rt-device').value, dev = DEVICES[key];
+    var cond = (document.querySelector('input[name="rt-cond"]:checked') || {}).value || 'partly';
+    var age = parseFloat($('rt-age').value);
+    if (!(age >= 0)) age = 3;
+    var swollen = !$('rt-swollen-wrap').hidden && $('rt-swollen').checked;
+    var data = $('rt-data').checked;
+    var sc = scoreRoutes(cond, age, swollen);
+    var ids = Object.keys(sc).filter(function (k) { return sc[k] >= 20; }).sort(function (a, b) { return sc[b] - sc[a]; }).slice(0, 3);
+    var ranks = ['Best route', 'Next best', 'Fallback'];
+    var html = '';
+    if (swollen) html += '<div class="alert">Swollen battery: stop using and charging it. Do not press, drill or puncture it. Keep it on a non-flammable surface away from heat and tell the recycler it is swollen.</div>';
+    html += ids.map(function (k, i) {
+      var r = ROUTES[k];
+      return '<article class="route' + (i === 0 ? ' best' : '') + '"><span class="rank">' + ranks[i] + '</span><h4>' + r.t + '</h4><p>' + r.why + '</p>' +
+        '<ul>' + r.steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></article>';
+    }).join('');
+    $('routes').innerHTML = html;
+
+    var list = [];
+    if (data) list.push('Back up what you need, sign out of your accounts, then factory reset.');
+    if (dev.battery && !swollen) list.push('Keep the charger and cables with the device so they stay in use.');
+    if (!dev.battery) list.push('Unplug it and tie the cable up so nobody carries it by the cord.');
+    list.push('Ask whoever takes it for a receipt or a confirmation.');
+    list.push('Do not hand it to anyone who burns cables or strips boards in acid.');
+    $('checklist').innerHTML = '<h3>Before you hand it over</h3><ul>' + list.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+  }
+  $('rt-device').addEventListener('change', function () { onRouterDevice(); renderRoutes(); });
+  ['rt-age', 'rt-data', 'rt-swollen'].forEach(function (id) { $(id).addEventListener('input', renderRoutes); $(id).addEventListener('change', renderRoutes); });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="rt-cond"]'), function (r) { r.addEventListener('change', renderRoutes); });
+
+  /* ---------- Impact ---------- */
+  var seedDevices = { phone: 52, laptop: 21, tv: 9, mixer: 18, fan: 14, wm: 6 };
+  var seedOutcomes = { repaired: 84, reused: 22, recycled: 14 };
+  var seedSaved = 0;
+  DKEYS.forEach(function (k) {
+    var d = DEVICES[k];
+    var avg = d.faults.reduce(function (t, f) { return t + (f.lo + f.hi) / 2; }, 0) / d.faults.length;
+    seedSaved += seedDevices[k] * (84 / 120) * (d.price - avg);
+  });
+  seedSaved = Math.round(seedSaved / 1000) * 1000;
+  var stats = { dev: Object.assign({}, seedDevices), out: Object.assign({}, seedOutcomes), saved: seedSaved, session: 0, sessionSaved: 0 };
+
+  function logOutcome(out) {
+    if (!last || last.loggedAs) return;
+    var names = { repaired: 'Repaired', reused: 'Reused or resold', recycled: 'Recycled' };
+    last.loggedAs = names[out];
+    stats.dev[last.key] += 1;
+    stats.out[out] += 1;
+    stats.session += 1;
+    if (out === 'repaired') {
+      var gain = Math.max(0, last.price - last.a.mid);
+      stats.saved += gain;
+      stats.sessionSaved += gain;
+    }
+    ticketNo += 1;
+    renderTicket();
+    renderImpact();
+  }
+
+  function barRows(rows, max) {
+    return rows.map(function (r) {
+      return '<div class="bar-row"><span>' + r[0] + '</span><div class="track"><div class="fill" style="width:' + (max ? Math.round(r[1] / max * 100) : 0) + '%"></div></div><b>' + r[1] + '</b></div>';
+    }).join('');
+  }
+
+  function renderImpact() {
+    var total = 0, kg = 0;
+    DKEYS.forEach(function (k) { total += stats.dev[k]; kg += stats.dev[k] * DEVICES[k].kg; });
+    $('tiles').innerHTML =
+      '<div class="panel tile"><div class="num">' + num(total) + '</div><p>Devices repaired, reused or recycled properly</p></div>' +
+      '<div class="panel tile"><div class="num">' + num(kg) + ' kg</div><p>E-waste kept in use or sent to proper recycling</p></div>' +
+      '<div class="panel tile"><div class="num">' + fmtINR(stats.saved) + '</div><p>Saved by repairing instead of buying new</p></div>';
+    var devRows = DKEYS.map(function (k) { return [DEVICES[k].name, stats.dev[k]]; });
+    var maxD = Math.max.apply(null, devRows.map(function (r) { return r[1]; }));
+    $('bars-device').innerHTML = barRows(devRows, maxD);
+    var outRows = [['Repaired', stats.out.repaired], ['Reused or resold', stats.out.reused], ['Recycled', stats.out.recycled]];
+    $('bars-outcome').innerHTML = barRows(outRows, Math.max(stats.out.repaired, stats.out.reused, stats.out.recycled));
+   
+  }
+
+  /* ---------- Second life ---------- */
+  var slCat = 'All';
+  var CATS = ['All', 'Daily use', 'Craft', 'Art'];
+  function renderCats() {
+    $('sl-cats').innerHTML = CATS.map(function (c) {
+      return '<button type="button" data-cat="' + c + '" aria-pressed="' + (c === slCat) + '">' + c + '</button>';
+    }).join('');
+  }
+  function renderIdeas() {
+    var dev = $('sl-device').value;
+    var list = IDEAS.filter(function (i) { return (slCat === 'All' || i.c === slCat) && (dev === 'all' || i.d === dev); });
+    $('idea-count').textContent = list.length + (list.length === 1 ? ' idea' : ' ideas') + ' shown';
+    if (!list.length) {
+      $('ideas').innerHTML = '<div class="panel empty">No idea matches yet for this mix. Choose All under Type or All devices.</div>';
+      return;
+    }
+    $('ideas').innerHTML = list.map(function (i) {
+      var from = i.d === 'parts' ? 'Boards, discs, cables and drives' : DEVICES[i.d].name;
+      return '<article class="idea"><div class="chips"><span class="chip">' + i.c + '</span><span class="chip">' + i.lvl + '</span><span class="chip">' + i.time + '</span></div>' +
+        '<h3>' + i.t + '</h3><p class="small">From: ' + from + '. You need: ' + i.tools + '.</p>' +
+        '<details><summary>How to do it</summary><ol>' + i.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol></details>' +
+        '<p class="safety">' + i.s + '</p></article>';
+    }).join('');
+  }
+  $('sl-cats').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    slCat = b.dataset.cat;
+    renderCats();
+    renderIdeas();
+  });
+  $('sl-device').addEventListener('change', renderIdeas);
+
+  /* ---------- Start ---------- */
+  loadFaults();
+  runAdvisor();
+  renderShops();
+  onRouterDevice();
+  renderRoutes();
+  renderImpact();
+  renderCats();
+  renderIdeas();
+})();
+</script>
